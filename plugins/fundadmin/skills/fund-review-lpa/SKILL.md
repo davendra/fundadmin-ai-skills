@@ -296,7 +296,16 @@ Each score is the mean of the unrounded `fund-risks` composites tagged with that
 
 ### LOW RISK PROVISIONS
 
-[Brief summary of lower-risk provisions, with section cites]
+[Brief summary of the remaining lower-risk provisions, with section cites. List those shown under Low-Rated Points to Raise there, not again here.]
+
+## Low-Rated Points to Raise
+Composite below 5, but the clause leaves an ordinary LP with a specific gap and there is a concrete change to ask for. This does not alter any rating or the score.
+
+| Finding | Provision and locator | Composite | Disadvantage to an ordinary LP | Limits or exceptions found | Change to ask for |
+|---|---|---|---|---|---|
+| [ID] | [provision, source-N, section] | [n] | [one sentence] | [cap, cure or carve-out in the text, or "none found (scope searched)"] | [specific change] |
+
+[Every item `fund-risks` marked RAISE, highest composite first; write "None" if it marked none. Do not add items it did not mark, and count these items in the low-risk total.]
 
 ## Protections not found in the supplied text (scope searched)
 [Each protection the terms agent searched for and did not find, with the scope searched (full document / excerpt) and its direct effect — e.g., GP removal rights, no-fault divorce, key person trigger, LPAC consent for conflicts. Report absence within the supplied scope only; do not say a protection should be present.]
@@ -340,7 +349,7 @@ Not financial, legal or tax advice. Qualified human review is required.
 After generating the report:
 
 1. Display document favourability (or unavailable), methodology v2 and separate coverage confidence prominently
-2. Lead with the Key Issues and Asks: reproduce the saved table in the final message, every row with its source locator, direct effect and proposed stance, so the reader sees the asks without opening the file. After the table, list every other provision the report rates high or critical that the table does not cover, one line each with its locator. Then summarise at least six distinct material findings in plain English when the source supports them; identify the three highest priorities first. The final message must not hide findings that appear only in the saved report.
+2. Lead with the Key Issues and Asks: reproduce the saved table in the final message, every row with its source locator, direct effect and proposed stance, so the reader sees the asks without opening the file. After the table, list every other provision the report rates high or critical that the table does not cover, one line each with its locator. State how many Low-Rated Points to Raise the report lists and name the first three. Then summarise at least six distinct material findings in plain English when the source supports them; identify the three highest priorities first. The final message must not hide findings that appear only in the saved report.
 3. Show the full report and the exact shared disclaimer
 4. Ask: "Would you like me to review the subscription documents for this fund? Run `/fund review-subscription` to check investor qualification and completeness."
 5. Render the saved report to `FUND-REVIEW-REPORT.pdf` in the same report directory with the packaged `generate_fund_pdf.py` (see `fund-report-pdf`) without asking, and give its absolute path. If Python or ReportLab is unavailable, say that no PDF was generated and why.

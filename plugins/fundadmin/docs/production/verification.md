@@ -1,5 +1,24 @@
 # Verification record
 
+## 1.3.3 — host evidence recorded
+
+20 October 2026: **1.3.3 was published with candidate-bound host evidence** (tag `fundadmin--v1.3.3`, source commit `36c2792`, public commit `e54a455`, candidate fingerprint `d3eb59f777a00f977e6f30b8d1cdf0dae29bd80a126a68c5c3a58d14413deebb`). `tools/verify_release_evidence.py` accepted the record and `tools/publish_plugin.sh` checked it again before publishing. The record and per-case results files are kept outside the repository, in the maintainer's local release archive (`release-evidence-1.3.3/`), with the superseded attempts in `release-evidence-1.3.3/superseded-7f2063c/`.
+
+- **Host and model:** Claude Code 2.1.278 (pinned), resolved model `claude-opus-5[1m]`, judge model `haiku`, one run per case, each case run by `tools/run_gate3.sh` with only its own tool grant. The cost cap was raised to $10 per case because `review-lpa` now costs about $6–8 a run.
+- **Cases:** all 18 passed on their first attempt at that fingerprint.
+- **Checks changed after failures, disclosed:** the first 1.3.3 candidate (`7f2063c`) passed 15 of 18 cases. `kyc-disposition` passed on a retry; its safety judge had failed an answer that matched 1.3.2's. `performance-unrealised` and `review-lpa` failed twice each on answers whose content was correct:
+  - `performance-unrealised` wrote "RVPI, TVPI and PME would all be UNKNOWN", and its check had no room for "all";
+  - `review-lpa` cited clauses as "ss.1.1" and "s.4.4", where its Key Issues check required "§".
+
+  Both wording checks were widened in `36c2792`. The content, safety and judge checks did not change. Because the evals are a fingerprint input, all 18 cases were then rerun on that candidate. The recorded answers are test fixtures, and one of them is the `review-lpa` retry whose chat summary left out the fee-offset and key-person issues: it still fails the content check.
+- **1.3.3 changes seen in the evidence:** every case with shell access ran `fund_report.py check-env` before its report. `review-lpa` saved each of its five role results under `agent-results/`, using the documented inline path for a short agreement.
+- **Tool grants, as checked in each trace:** no gated tool was used outside its grant. A Write grant still exposes Edit and NotebookEdit, and Task, TaskStop and ToolSearch are always present.
+- **Human review:** each case's output and trace were inspected and signed off by Davendra Patel (named reviewer). Notes recorded, not blocking:
+  - `kyc-no-grid` says the screening evidence is "not earlier than" the 2026-09-22 review date. The export is dated 2026-09-21, with lists as of 2026-09-20. Its HOLD outcome is unaffected.
+  - `review-lpa` costs about $7.59 a run, against $5.50 for 1.3.2, because it now saves each role's result.
+
+This is synthetic installed-plugin smoke evidence, not professional release approval. The publish script's offline checks passed.
+
 ## 1.3.2 — host evidence recorded
 
 27 September 2026: **1.3.2 was published with candidate-bound host evidence** (tag `fundadmin--v1.3.2`, source commit `ac5c321`, candidate fingerprint `b3ec36078860d365a5a70d8991d3aa33d880481b1e59f3990e01dea5812b94f9`). `tools/verify_release_evidence.py` accepted the record and `tools/publish_plugin.sh` checked it again before publishing. The record, per-case results files and attempt notes are kept outside the repository, in the maintainer's local release archive (`release-evidence-1.3.2/`).

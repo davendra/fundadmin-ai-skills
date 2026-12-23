@@ -1,3 +1,7 @@
+---
+title: "Privacy and data handling"
+description: "The FundAdmin AI plugin runs through your chosen AI host and does not operate its own document-processing service. Where documents, links and reports go."
+---
 # Privacy
 
 The FundAdmin AI plugin runs through your chosen AI host. The plugin does not operate its own document-processing service. Your host, model providers, authorised connectors and locally saved reports still have data-handling implications.

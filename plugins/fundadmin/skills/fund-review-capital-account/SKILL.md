@@ -192,6 +192,7 @@ Perform every check below. For each check, show the formula, the expected result
 **Check 7: Period Return Compounds to YTD Return**
 - For sourced TWR sub-periods on a consistent basis, execute `arithmetic` for `(1 + R_Q1) × (1 + R_Q2) × ... × (1 + R_Qn) − 1`, retaining full precision until comparison at the stated reporting precision. Returns are decimal fractions. Document that precision and the comparison tolerance.
 - All sub-periods from the fiscal-year start must be available and non-overlapping. Missing periods or undisclosed methodology mean UNVERIFIABLE; never infer failure from a sign reversal or magnitude alone. For example, −10% then +6% compound to −4.6%.
+- A figure in a side remark needs the same evidence as a result. If you mention what a rounded input would give, such as a rounded quarterly return, execute that case with `arithmetic` too and quote its output; otherwise leave the figure out. This applies to the report and the chat answer.
 - Do not compound IRRs or sum percentage returns. An evidenced YTD IRR requires dated YTD cash flows, opening value and terminal NAV on the appropriate basis, executed with `dated_irr`; unsupported methodologies remain UNVERIFIABLE.
 - Verdict: PASS / FAIL / UNVERIFIABLE
 

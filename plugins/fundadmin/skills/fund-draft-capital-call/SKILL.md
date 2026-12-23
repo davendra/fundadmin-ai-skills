@@ -357,3 +357,11 @@ Not financial, legal or tax advice. Qualified human review is required.
 ### Final chat handoff
 
 The final chat answer must state the draft's report status (the same value as the sidecar: DRAFT, PARTIAL, BLOCKED or READY_FOR_REVIEW) and `payment_approved: false`. This skill does not run `capital_call_status`, so do not state a capital-call score or a `blocked`/`human_review_required` status; if the user wants one, run `/fund review-capital-call` on the draft, which executes `capital_call_status` with only the dimensions it assessed. If wire details are missing, changed or unverified, it must say that payment remains blocked and include this sentence verbatim: `Before any payment, an authorised reviewer must confirm the beneficiary and complete bank details with the fund administrator using a pre-established, independently sourced contact number, not a number on the notice.` This applies even when the notice is only a draft and no account number was supplied. Include the shared advice disclaimer and the accurate AI-host processing boundary used by the review skill.
+
+Whenever an amount is allocated between investors, the final chat answer must also contain an allocation table, even when the same table is in the saved draft. Give each investor its own row with its ID and call amount, show an excused or excluded investor as `0.00 (excused)` or `0.00 (excluded)`, and end with a **Total** row that equals the call amount. Do not compress it into a list such as "33.34 / 33.33 / 33.33" or leave out the total. Above 25 investors, give the total row, the number of investors and any row with a difference or exclusion, and point to the full table in the saved draft. If an amount is uncalculated, write UNCALCULATED in its row and in the total.
+
+| Investor ID | This call ([CCY]) |
+|---|---|
+| [LP-001] | [amount] |
+| [LP-002] | 0.00 (excused) |
+| **Total** | **[call amount]** |

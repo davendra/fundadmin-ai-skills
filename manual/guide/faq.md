@@ -1,3 +1,7 @@
+---
+title: "FAQ and troubleshooting"
+description: "What to do when the skills do not appear, the PDF was not generated or an LPA review takes a long time, plus updating and where to report a problem."
+---
 # FAQ and troubleshooting
 
 ## "Unknown command" or the skills do not appear

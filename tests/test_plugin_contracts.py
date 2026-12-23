@@ -438,6 +438,23 @@ class ManualTests(unittest.TestCase):
             with self.subTest(page=str(path.relative_to(self.MANUAL))):
                 self.assertNotRegex(path.read_text(encoding="utf-8"), r"`/fund ")
 
+    def test_every_manual_page_has_its_own_title_and_description(self):
+        # Search results and link previews show these. A page with no description falls back
+        # to the site-wide one, which is how 24 pages once showed the same snippet.
+        pages = {}
+        for path in sorted(self.MANUAL.rglob("*.md")):
+            rel = path.relative_to(self.MANUAL)
+            if {"node_modules", ".vitepress"} & set(rel.parts) or path.name in ("DEPLOY.md", "README.md"):
+                continue
+            pages[str(rel)] = fields = frontmatter(path) or {}
+            with self.subTest(page=str(rel)):
+                self.assertTrue(fields.get("title"), "no title in the front matter")
+                length = len(fields.get("description", ""))
+                self.assertTrue(50 <= length <= 160, f"description is {length} characters; search results cut it near 155")
+        for key in ("title", "description"):
+            values = [fields.get(key) for fields in pages.values()]
+            self.assertEqual(len(values), len(set(values)), f"two manual pages share a {key}")
+
     def test_manual_images_exist(self):
         public = self.MANUAL / "public"
         for path in sorted(self.MANUAL.rglob("*.md")):

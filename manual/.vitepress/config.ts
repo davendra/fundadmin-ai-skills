@@ -22,12 +22,11 @@ export default defineConfig({
     ['link', { rel: 'icon', href: '/fundadmin-ai-favicon.svg' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'FundAdmin AI Help' }],
-    ['meta', { property: 'og:description', content: `Install and use the ${meta.name} plugin: ${meta.skill_count} fund administration skills and ${meta.agent_count} LPA-review agents. Claude Code is the primary target; ChatGPT and other hosts remain experimental.` }],
     ['meta', { property: 'og:image', content: `${site}/images/fundadmin-ai-mark.png` }],
     ['meta', { name: 'twitter:card', content: 'summary' }],
     ['meta', { name: 'twitter:image', content: `${site}/images/fundadmin-ai-mark.png` }],
   ],
-  transformHead({ pageData }) {
+  transformHead({ pageData, description }) {
     const path = pageData.relativePath.replace(/index\.md$/, '').replace(/\.md$/, '')
     const url = `${site}/${path}`
     const title = pageData.title === 'FundAdmin AI Help' ? pageData.title : `${pageData.title} | FundAdmin AI Help`
@@ -35,6 +34,8 @@ export default defineConfig({
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:url', content: url }],
       ['meta', { property: 'og:title', content: title }],
+      // The page's own description (its front matter), so a shared link previews that page.
+      ['meta', { property: 'og:description', content: description }],
       ['meta', { name: 'twitter:title', content: title }],
     ]
   },

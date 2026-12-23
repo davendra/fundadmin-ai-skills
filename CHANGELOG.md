@@ -3,6 +3,37 @@
 All notable changes to the published plugin. The private source repository
 (`davendra/fundadmin-ai`, maintainers only) keeps the full project changelog.
 
+## 1.4.0 — 2026-12-23
+
+- **Host-evaluation evidence:** see `docs/production/verification.md` for this
+  release's status. Evidence is recorded there, not here, because this file is
+  part of the candidate the evidence is bound to.
+- `review-lpa` reports a new section, **Low-Rated Points to Raise**. A clause
+  can score below 5 because a problem is unlikely or modest, yet still leave an
+  investor with a specific gap. Those clauses were one line in the low-risk
+  list; each now shows the disadvantage, any limit found in the text and the
+  change to ask for. The section can be empty, and it never affects a rating or
+  the score.
+- The risk agent assesses each clause for an ordinary limited partner, unless
+  you say which investor you are. A right held only by one named or dominant
+  investor is no longer treated as protection for everyone.
+- The risk agent checks definitions, provisos, cross-references and schedules
+  for exceptions before it finalises a finding.
+- The scoring formula, weights and bands (methodology v2) are unchanged.
+  Individual ratings can differ from 1.3.3 because of the ordinary-investor
+  view, so do not compare them item by item with earlier reviews.
+- The change was developed with AI-graded checks on public agreements. It has
+  not been graded by a lawyer or tested on conventional closed-end funds.
+- `draft-capital-call` and `review-capital-call` now show every allocation in
+  the chat answer as a table: one row per investor, excused investors at zero,
+  and a total. Before, an answer could leave out the total or run the amounts
+  together.
+- `review-capital-account` calculates any figure it gives in a side remark with
+  the helper, or leaves the figure out.
+- The documentation no longer labels ChatGPT, Codex and Cowork "experimental".
+  It says what was tested on each: the full release tests cover Claude Code
+  only.
+
 ## 1.3.3 — 2026-10-20
 
 Fixes from a clean-machine install-to-output test of 1.3.2 (macOS, system

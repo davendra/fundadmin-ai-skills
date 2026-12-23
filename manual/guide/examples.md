@@ -1,3 +1,7 @@
+---
+title: "Worked examples with synthetic documents"
+description: "Synthetic inputs paired with saved draft reports: an LPA review, capital calls, a wire change email, subscription and ERISA evidence, and KYC tracking."
+---
 # Worked examples
 
 See what goes into a review and what comes out. These examples on [fundadmin.dev](https://fundadmin.dev/#examples) use synthetic documents and saved draft reports. They illustrate particular runs, not guaranteed detection rates or approval to act.

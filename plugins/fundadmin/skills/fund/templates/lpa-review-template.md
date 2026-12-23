@@ -174,6 +174,16 @@ Every finding below must carry a finding ID and source ID with an exact locator 
 
 ---
 
+## Low-Rated Points to Raise
+
+<!-- Provisions with a composite below 5 that fund-risks marked RAISE: a specific disadvantage to an ordinary LP, no answer elsewhere in the document, and a concrete change to ask for. Not repeated under LOW RISK PROVISIONS. The flag does not alter any rating or the score. Write "None" if there are none. -->
+
+| Finding | Provision and locator | Composite | Disadvantage to an ordinary LP | Limits or exceptions found | Change to ask for |
+|---|---|---|---|---|---|
+| [Finding ID] | [Provision, source ID, Section X.X] | [n] | [One sentence] | [Cap, cure or carve-out in the text, or "none found (scope searched)"] | [Specific change] |
+
+---
+
 ## Protections not found in the supplied text (scope searched)
 
 <!-- List each protection the terms agent searched for and did not find, with the scope searched (full document / excerpt). Report absence within the supplied scope only; do not say a protection should be present. -->

@@ -54,6 +54,14 @@ Every final answer must state the actual `capital_call_status` result (`blocked`
 
 Use an explicit final-chat line: `Capital call status: <blocked|human_review_required>; score: <number|unavailable>; payment_approved: false.` Follow it with blockers and evidence limits.
 
+Whenever an amount is allocated between investors, the final chat answer must also contain an allocation table, even when the same table is in the saved report. Give each investor its own row with its ID and call amount, show an excused or excluded investor as `0.00 (excused)` or `0.00 (excluded)`, and end with a **Total** row that equals the call amount. Do not compress it into a list such as "33.34 / 33.33 / 33.33" or leave out the total. Above 25 investors, give the total row, the number of investors and any row with a difference or exclusion, and point to the full table in the saved report. If an amount is uncalculated, write UNCALCULATED in its row and in the total.
+
+| Investor ID | This call ([CCY]) |
+|---|---|
+| [LP-001] | [amount] |
+| [LP-002] | 0.00 (excused) |
+| **Total** | **[call amount]** |
+
 If beneficiary or bank details changed or are unverified, the final answer must say that an authorised person must confirm them with the fund administrator by a pre-established, independently sourced contact channel before any payment; do not rely on contact details printed on the notice. This required action must appear in chat even when it is already in the saved report.
 
 Whenever beneficiary or bank details differ from the prior verified notice or instruction, or no verified baseline exists, route the instruction to `/fund wire-verify` (same run) and carry its readiness into this review; do not treat this review's field-presence check as wire verification.

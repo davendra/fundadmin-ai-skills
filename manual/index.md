@@ -65,7 +65,7 @@ features:
     linkText: Tracking workflows
 ---
 
-<div class="release-strip"><span>Plugin v1.3.3</span><span>60 commands + the fund menu</span><span>5 LPA-review agents</span><a href="/guide/release">Release and host support →</a></div>
+<div class="release-strip"><span>Plugin v1.4.0</span><span>60 commands + the fund menu</span><span>5 LPA-review agents</span><a href="/guide/release">Release and host support →</a></div>
 
 ## From document to review
 
@@ -87,7 +87,7 @@ features:
 | Find a command or troubleshoot a run | [Command reference](/commands/) · [FAQ](/guide/faq) |
 
 ::: info Supervised use
-Version 1.3.3 is a supervised release candidate. Claude Code has published synthetic test evidence; Codex and Cowork have different verification limits. Read [release and host support](/guide/release) and [privacy](/guide/privacy) before using approved fund documents. Python 3.9+ is required for saved reports and the standard helpers.
+Version 1.4.0 is a supervised release candidate. Claude Code has published synthetic test evidence; Codex and Cowork have different verification limits. Read [release and host support](/guide/release) and [privacy](/guide/privacy) before using approved fund documents. Python 3.9+ is required for saved reports and the standard helpers.
 :::
 
 FundAdmin AI provides document analysis and drafting support. Not financial, legal or tax advice. Qualified human review is required.

@@ -1,3 +1,7 @@
+---
+title: "Host checks for Codex and ChatGPT routes"
+description: "Observed synthetic checks of v1.3.2 on Codex and ChatGPT routes, 13–15 October 2026, with the limits that remain. Not a full host qualification matrix."
+---
 # Host checks
 
 These are observed synthetic integration checks for **v1.3.2**, performed on **13–15 October 2026**. They are not a full host/model qualification matrix or production certification. The test used the complete eight-page `OBRELUND-LPA-QUICKSTART.pdf`; no approved FundAdmin AI Workspace records were changed.

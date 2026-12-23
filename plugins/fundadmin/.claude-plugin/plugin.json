@@ -1,6 +1,6 @@
 {
   "name": "fundadmin",
-  "version": "1.3.3",
+  "version": "1.4.0",
   "description": "61 fund administration skills for Claude Code, Cowork and Codex: 60 commands plus the fund menu. Review documents, prepare drafts and evidence-linked calculations for human review. Python 3.9+ runs the report helpers; PDF and Excel output need the pinned packages in skills/fund/requirements.txt. External checks depend on authorised tools and evidence. Not certified for production operations or automated investment, admission, clearance, filing or payment decisions.",
   "author": {
     "name": "Davendra Patel",

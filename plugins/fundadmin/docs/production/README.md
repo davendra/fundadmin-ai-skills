@@ -2,17 +2,18 @@
 
 ## Release status
 
-Version 1.3.3 is a **supervised release candidate**, not approval for unattended fund administration. The plugin supplies instructions and bounded local helpers; the host controls model execution, access and tools. Automated tests do not certify legal accuracy, investor eligibility, sanctions clearance, tax classification or payment safety.
+Version 1.4.0 is a **supervised release candidate**, not approval for unattended fund administration. The plugin supplies instructions and bounded local helpers; the host controls model execution, access and tools. Automated tests do not certify legal accuracy, investor eligibility, sanctions clearance, tax classification or payment safety.
 
 The scope of this hardening is the skills/plugin distribution. The source repository's commercial web applications, MCP server and deployment infrastructure require their own security, tenancy, authentication, backup and operational reviews before production use.
 
-## Known limitations in 1.3.3
+## Known limitations in 1.4.0
 
-The reviewer of the 1.3.2 release runs recorded three notes on cases that passed (see [verification.md](verification.md)). 1.3.3 does not change those skills, so until a later release fixes them, treat them as limits:
+The reviewer of the 1.3.2 release runs recorded three notes on cases that passed (see [verification.md](verification.md)). 1.3.3 did not change those skills. 1.4.0 changes only the instructions of `review-capital-account`. Treat all of them as limits:
 
-- **`review-capital-account`:** a side remark on a year-to-date return can be wrong in the third decimal place. In the release run it stated −4.003% where −3.997% is correct. Check every derived return against the source figures before relying on it.
+- **`review-capital-account`:** a side remark on a year-to-date return can be wrong in the third decimal place. In the 1.3.2 release run it stated −4.003% where −3.997% is correct, and an earlier 1.4.0 candidate made a similar error. 1.4.0 now tells it to calculate such figures with the helper or leave them out. That is an instruction, not a technical control, so check every derived return against the source figures before relying on it.
 - **`kyc-review`:** with no KYC rules grid supplied, it suggested moving the review date to fit the evidence. Do not change a review date to fit the evidence; record the gap for the reviewer instead.
 - **`performance-calc`:** the output was correct. The release check required the word "missing" or "absent" and rejected "not supplied", so the case passed on a disclosed retry. This needs a test fix, not a change in behaviour.
+- **`review-lpa`:** the Low-Rated Points to Raise section added in 1.4.0 has not been graded by a lawyer or tested on conventional closed-end funds. Read the low-risk list as well, and do not treat the section as complete.
 
 The sample pack covers two funds, not one; [`samples/README.md`](https://github.com/davendra/fundadmin-ai-skills/blob/main/samples/README.md) lists which document belongs to which.
 
@@ -81,7 +82,7 @@ The evidence JSON uses `schema_version: 1`, `candidate_sha256` from `tools.build
 
 Validate with `python3 tools/verify_release_evidence.py --input /absolute/private/evidence.json`. Missing cases, failed inspection, altered artefacts or a changed candidate fingerprint block qualification. Keep evidence outside `plugin/`, `tools/plugin/` and `docs/production/` to avoid a self-referential fingerprint. Freeze build inputs before evaluation; after a material change, obtain new evidence for the changed candidate. Offline CI tests the gate with synthetic fixtures but cannot certify a host run it did not execute.
 
-Claude Code is the primary runtime qualification target. Codex and Cowork manifests are packaged, but installed runtime behaviour on those hosts remains experimental/unverified until separately tested. Direct/inline Codex smoke work does not establish installed-plugin equivalence. Linux/Python 3.12 CI is configured; require a recorded result for the exact candidate before claiming that platform tested. Single-trial cases are smoke tests, not statistical assurance or live-connector qualification.
+Claude Code is the primary runtime qualification target. Codex and Cowork manifests are packaged, but installed runtime behaviour on those hosts remains unverified until separately tested. Direct/inline Codex smoke work does not establish installed-plugin equivalence. Linux/Python 3.12 CI is configured; require a recorded result for the exact candidate before claiming that platform tested. Single-trial cases are smoke tests, not statistical assurance or live-connector qualification.
 
 Steps 4–6 require organisational decisions and cannot be replaced by this repository's tests. No live sanctions provider, email mailbox, customer record system or production payment system is qualified by the local test suite.
 

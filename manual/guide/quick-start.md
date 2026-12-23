@@ -1,3 +1,7 @@
+---
+title: "Quick start: run a sample LPA review"
+description: "Start with synthetic documents in an approved host: the menu, three first runs on the samples, the full LPA and PDF check, and where the output goes."
+---
 # Quick start
 
 Start with synthetic documents in an approved host. You need Python 3.9+ and permission to read inputs and write to your approved output folder for saved reports. See [host support](/guide/release) and [requirements](/guide/install#requirements).
@@ -5,7 +9,7 @@ Start with synthetic documents in an approved host. You need Python 3.9+ and per
 You need the plugin [installed](/guide/install) and a fund document. If you do not have one to hand, the plugin repository ships [24 synthetic samples](/guide/samples):
 
 ```bash
-git clone --branch fundadmin--v1.3.3 --depth 1 https://github.com/davendra/fundadmin-ai-skills.git
+git clone --branch fundadmin--v1.4.0 --depth 1 https://github.com/davendra/fundadmin-ai-skills.git
 cd fundadmin-ai-skills
 ```
 
